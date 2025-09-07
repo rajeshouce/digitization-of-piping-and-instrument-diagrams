@@ -104,6 +104,11 @@ def correlate_symbols_with_text(
         if closest_text_label is not None:
             symbol_text = closest_text_label
 
+        #modified RK
+        if symbol_text is None or symbol_label.label.lower().__contains__('fittings') or \
+                symbol_label.label.lower().endswith('popout') :
+            symbol_text = symbol_label.label.split('/')[-1]  # Use the last part of the label as text if no text is found
+        ##
         symbol_and_text_associated = _create_symbol_and_text_associated(symbol_label, symbol_text)
         symbol_and_text_associated_list.append(symbol_and_text_associated)
 

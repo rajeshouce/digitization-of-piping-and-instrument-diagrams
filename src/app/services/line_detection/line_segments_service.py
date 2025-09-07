@@ -192,6 +192,8 @@ if __name__ == "__main__":
     with open(image_path, "rb") as file:
         image_bytes = file.read()
 
+    img = cv2.imread(preprocessed_image_path, cv2.IMREAD_GRAYSCALE)
+
     gray = cv2.cvtColor(cv2.imread(preprocessed_image_path),
                         cv2.COLOR_BGR2GRAY)
 
@@ -199,11 +201,18 @@ if __name__ == "__main__":
                            cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)[1]
 
     lines_list = detect_line_segments(
-        pid_id, thresh,
-        bounding_box,
-        image_height=args.image_height,
-        image_width=args.image_width
+        pid_id,
+        img,
+        args.image_height,
+        args.image_width,
+        None,
+        5,
+        10,
+        0.1,
+        1080,
+        bounding_box
     )
+
 
     filename = os.path.splitext(os.path.basename(image_path))[0]
     results_output_path = os.path.join(os.path.dirname(__file__), 'output',

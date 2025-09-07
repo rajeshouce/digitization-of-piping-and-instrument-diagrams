@@ -46,9 +46,11 @@ def draw_persistent_graph_networkx(
     # current categories: Equipment, Valve, Connector, Indicator
     color_map = {
         'Equipment/': 'blue',
-        'Instrument/Valve/': 'yellow',
+        'Valves/': 'yellow',
         'Piping/Endpoint/Pagination': 'green',
-        'Instrument/Indicator/': 'red'}
+        'Instrument/Indicator/': 'red',
+        'Fittings/': 'purple',
+        'Connections/': 'orange'}
     node_colors = []
 
     # dictionary of nodes and their text

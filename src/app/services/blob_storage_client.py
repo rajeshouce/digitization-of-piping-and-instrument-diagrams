@@ -82,4 +82,4 @@ class BlobStorageClient:
         self._container_client = blob_service_client.get_container_client(self._config.blob_storage_container_name)
 
 
-blob_storage_client = BlobStorageClient(config, DefaultAzureCredential())
+blob_storage_client = BlobStorageClient(config, DefaultAzureCredential(additionally_allowed_tenants=["*"]))

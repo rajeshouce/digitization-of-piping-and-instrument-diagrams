@@ -246,7 +246,7 @@ def get_args():
         '--symbol-label-prefixes-to-include-in-graph-image-output',
         dest='symbol_label_prefixes_to_include_in_graph_image_output',
         type=set[str],
-        default={'Equipment/', 'Instrument/Valve/', 'Piping/Endpoint/Pagination'},
+        default={'Equipment/', 'Instrument/Valve/', 'Piping/Endpoint/Pagination', 'Valves/', 'Fittings/', 'Connections/'},
         help='symbol label prefixes to include in graph image output'
     )
     parser.add_argument(

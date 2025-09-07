@@ -47,7 +47,7 @@
             "args": [
                 "--pid-id", "pid123",
                 "--symbol-detection-inference-results-path", "./app/services/text_detection/input/symbol_detection_results.json",
-                "--image-path", "./app/services/text_detection/input/image.png",
+                "--image-path", "./app/services/text_detection/input/pid123.png",
                 "--symbol-label-prefixes-with-text", "Instrument/,Equipment/,Piping/Endpoint/Pagination"
             ],
             "cwd": "${workspaceFolder}/src",
@@ -60,9 +60,9 @@
             "envFile": "${workspaceFolder}/src/.env",
             "module": "app.services.line_detection.line_segments_service",
             "args": [
-                "--pid-id", "S1",
-                "--image-path", "./samples/input/images/S1.png",
-                "--preprocessed-image-path", "./app/services/line_detection/input/S1-cropped_text.jpg",
+                "--pid-id", "pid123",
+                "--image-path", "./app/services/line_detection/input/pid123.png",
+                "--preprocessed-image-path", "./app/services/line_detection/input/pid123.png",
                 "--relevant-bounding-box-for-detection", "{\"topX\": 45, \"topY\": 49, \"bottomX\": 997, \"bottomY\": 728}",
                 "--image-height", "781",
                 "--image-width", "1388"
@@ -78,9 +78,9 @@
             "module": "app.services.graph_construction.graph_construction_service",
             "args": [
                 "--pid-id", "S1_sub1",
-                "--image-path", "./app/services/graph_construction/input/images/S1_sub1.png",
-                "--line-detection-path", "./app/services/graph_construction/input/line_detection/S1_sub1.json",
-                "--text-detection-path", "./app/services/graph_construction/input/text_detection/S1_sub1.json",
+                "--image-path", "./app/services/graph_construction/input/images/image.png",
+                "--line-detection-path", "./app/services/graph_construction/input/line_detection/image_line_segments.json",
+                "--text-detection-path", "./app/services/graph_construction/input/text_detection/pid123.json",
                 "--output-image-graph-path", "./app/services/graph_construction/output/S1_sub1_graph.png",
                 "--debug-image-graph-connections-path",  "./app/services/graph_construction/output/S1_sub1_annotated_connected_graph.png",
                 "--output-connectivity-json-path", "./app/services/graph_construction/output/S1_sub1_graph.json",
@@ -108,10 +108,10 @@
             "request": "launch",
             "module": "app.services.graph_construction.tools.show_paths",
             "args": [
-                "--image-path", "./app/services/graph_construction/input/images/S1_sub1.png",
-                "--asset-connectivity-path", "./app/services/graph_construction/output/S1_sub1_graph.json",
-                "--starting-asset-id", "60",
-                "--output-folder-path", "./app/services/graph_construction/output/sub_graphs/S1_sub1"
+                "--image-path", "./app/services/graph_construction/input/images/test3.png",
+                "--asset-connectivity-path", "./app/services/graph_construction/output/response_graph-construction.json",
+                "--starting-asset-id", "85",
+                "--output-folder-path", "./app/services/graph_construction/output/sub_graphs/test3"
             ],
             "cwd": "${workspaceFolder}/src/",
             "justMyCode": true

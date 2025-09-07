@@ -7,7 +7,7 @@ For example:
 |-----|------------|-------------|-------------------|------------------------------------|
 | 1	  | Instrument | Valve       | Welded gate valve | Instrument/Valve/Welded gate valve |
 */
-CREATE TABLE [pnid].[AssetType]
+CREATE TABLE [pnide].[AssetType]
 (
     [Id] int NOT NULL IDENTITY(1,1) PRIMARY KEY,
     [category] NVARCHAR(255) NOT NULL,

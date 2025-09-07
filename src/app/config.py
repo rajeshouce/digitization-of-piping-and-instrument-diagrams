@@ -28,7 +28,7 @@ class Config(BaseSettings):
     inference_score_threshold: float = 0.5
     inference_service_retry_count: int = 3
     inference_service_retry_backoff_factor: float = 0.3
-    line_detection_hough_max_line_gap: Optional[int] = None  # Note conditional validation below based on detect_dotted_lines
+    line_detection_hough_max_line_gap: Optional[int] = None # Modified to 10 from None  # Note conditional validation below based on detect_dotted_lines
     line_detection_hough_min_line_length: Optional[int] = 10  # Note conditional validation below based on detect_dotted_lines
     # line_detection_hough_max_line_gap value helps with returning the smaller dashed line segments
     # into single solid line segments wherever the dashed line segments are detected by Hough.
@@ -39,23 +39,23 @@ class Config(BaseSettings):
     line_detection_hough_theta: int = 1080
     line_detection_hough_threshold: int = 5
     line_detection_job_timeout_seconds: int = 300
-    line_segment_padding_default: float = 0.2
+    line_segment_padding_default: float = 0.2 # modified to 0.5 from 0.2 to avoid issues with line segments being too short
 
     port: int = 8000
     symbol_detection_api: str = str()
     symbol_detection_api_bearer_token: str = str()
     symbol_label_prefixes_to_connect_if_close: Union[str, set[str]] = \
-        {'Equipment', 'Instrument/Valve/', 'Piping/Fittings/Mid arrow flow direction', 'Piping/Fittings/Flanged connection'}
+        {'Equipment', 'Instrument/Valve/', 'Piping/Fittings/Mid arrow flow direction', 'Piping/Fittings/Flanged connection','Valves/'}
     symbol_label_prefixes_to_include_in_graph_image_output: Union[str, set[str]] = \
-        {'Equipment/', 'Instrument/Valve/', 'Piping/Endpoint/Pagination'}
+        {'Equipment/', 'Instrument/Valve/', 'Piping/Endpoint/Pagination', 'Valves/', 'Fittings/', 'Connections/'}
     symbol_label_prefixes_with_text: Union[str, set[str]] = \
-        {'Equipment/', 'Instrument/', 'Piping/Endpoint/Pagination'}
+        {'Equipment/', 'Instrument/', 'Piping/Endpoint/Pagination','Valves/','Fittings/','Connections/'}
     symbol_overlap_threshold: float = 0.6
     text_detection_area_intersection_ratio_threshold: float = 0.8
     text_detection_distance_threshold: float = 0.01
     symbol_label_for_connectors: Union[str, set[str]] = \
         {'Piping/Endpoint/Pagination'}
-    valve_symbol_prefix: str = 'Instrument/Valve/'
+    valve_symbol_prefix: str = 'Valves/'
     workers_count_for_data_batch: int = 3
 
     class Config:
